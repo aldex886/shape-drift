@@ -30,6 +30,8 @@ node drift.js before.json after.json
 
 For a CI check, compare a baseline fixture to a new sample. Add `--json` for a machine-readable array of changes.
 
+Need to allow additive fields while failing removed fields and type changes? See the [CI policy example](CI.md).
+
 ```sh
 node drift.js before.json after.json --check --json
 ```
