@@ -60,6 +60,10 @@
   }
 
   function parse(text, label) {
+    if (text instanceof Uint8Array) {
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(text); }
+      catch { throw new Error(label + ' is not valid UTF-8.'); }
+    }
     try { return JSON.parse(text); }
     catch { throw new Error(label + ' is not valid JSON. Check quotes, commas and brackets.'); }
   }
@@ -86,7 +90,7 @@
     return;
   }
   try {
-    const rows = compare(...files.map(file => parse(fs.readFileSync(file, 'utf8'), file)));
+    const rows = compare(...files.map(file => parse(fs.readFileSync(file), file)));
     console.log(args.includes('--json') ? JSON.stringify(rows, null, 2) : format(rows));
     if (args.includes('--check') && rows.length) process.exitCode = 1;
   } catch (error) {

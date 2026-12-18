@@ -55,3 +55,21 @@ test('CLI output and exit codes', () => {
   assert.equal(cli('drift.js', 'after.json').status, 2);
   assert.equal(cli('--unknown').status, 2);
 });
+test('CLI checks UTF-8 before ignoring string values', t => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'shape-drift-'));
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  const file = path.join(dir, 'sample.json');
+  const check = () => spawnSync(process.execPath, ['drift.js', 'before.json', file, '--check'],
+    {cwd: __dirname, encoding: 'utf8'});
+  const sample = Buffer.from('\uFEFF' + JSON.stringify(before).replace('SAVE', '折扣'));
+  fs.writeFileSync(file, sample);
+  assert.equal(check().status, 0);
+  sample[sample.indexOf('折扣')] = 0xff;
+  fs.writeFileSync(file, sample);
+  const result = check();
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /not valid UTF-8/);
+  assert.equal(result.stdout, '');
+});

@@ -20,7 +20,7 @@ Open the demo or unzip the download and open `index.html` offline. Paste a respo
 
 ## CLI
 
-Use Node.js 18 or newer. No install or build step.
+Use Node.js 18 or newer and UTF-8 JSON files (with or without a BOM). No install or build step.
 
 ```sh
 git clone https://github.com/aldex886/shape-drift.git

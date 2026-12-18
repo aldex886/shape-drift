@@ -7,7 +7,7 @@ const { readFileSync } = require('node:fs');
 const { compare, format, parse } = require('./drift.js');
 
 try {
-  const read = path => parse(readFileSync(path, 'utf8'), path);
+  const read = path => parse(readFileSync(path), path);
   const changes = compare(read(process.argv[2]), read(process.argv[3]));
   const failures = changes.filter(row => row.change !== 'added');
   if (failures.length) {
@@ -19,6 +19,8 @@ try {
   process.exitCode = 2;
 }
 ```
+
+If you copied an earlier example, update `drift.js` and replace `readFileSync(path, 'utf8')` with `readFileSync(path)`. Passing raw bytes lets the parser reject malformed UTF-8 before Node.js replaces invalid bytes with a replacement character.
 
 Run this command in a CI step that has Node.js and both local fixtures available.
 
@@ -33,6 +35,6 @@ removed  $.orders[].coupon  null | string -> absent
 changed  $.orders[].total  number -> string
 ```
 
-The new currency field passes. Changes to observed optionality or nullability also fail this policy. Invalid or unreadable fixtures exit with code 2. If the only changes are new fields or different values of the same type, the check exits with code 0.
+The new currency field passes. Changes to observed optionality or nullability also fail this policy. Invalid JSON, malformed UTF-8 or unreadable fixtures exit with code 2. If the only changes are new fields or different values of the same type, the check exits with code 0.
 
 In your project, keep a reviewed baseline and generate the second fixture from a deterministic test. Include representative items in arrays. Empty arrays give no evidence about item types. Avoid production data and review field names before storing logs.
