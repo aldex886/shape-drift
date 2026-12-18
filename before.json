@@ -1,0 +1,7 @@
+{
+  "orders": [
+    { "id": 318, "total": 42, "coupon": "SAVE" },
+    { "id": 319, "total": 16, "coupon": null }
+  ],
+  "page": 1
+}

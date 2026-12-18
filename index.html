@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Shape Drift · JSON structure diff</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#172923;background:#f5f6f1;font:16px/1.5 system-ui,sans-serif}
+body{margin:0 auto;max-width:1100px;padding:0 4% 40px}
+header,section,footer,.tools,label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #cbd4cc}
+strong{font-size:20px;letter-spacing:-.7px}strong span{background:#173e35;color:#daff82;padding:5px 9px;border-radius:8px;margin-right:7px;font:700 17px monospace}
+a,button{color:#165343;font-weight:600;font-size:14px}
+a{text-underline-offset:4px}
+h1{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:36px 0 10px}
+p,footer{color:#53685f;margin:0 0 24px}
+button{font-family:inherit;padding:8px 14px;background:transparent;cursor:pointer;border:1px solid #bccbc1;border-radius:8px}
+button:hover{background:#e2ebdf}
+button:focus-visible,textarea:focus-visible{outline:3px solid #479679}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+article{background:white;border-radius:12px;border:1px solid #d6dcd5;min-width:0}
+label{font-weight:650;padding:10px 16px;border-bottom:1px solid #e2e7e0}
+small,footer{font-size:13px;font-weight:500}
+small{color:#476156}
+textarea,code{font:14px/1.65 ui-monospace,monospace}
+textarea{display:block;resize:vertical;width:100%;height:202px;border:0;padding:14px;border-radius:0 0 12px 12px;color:#22483c;white-space:pre;background:#fff}
+section{margin:24px 0 12px}
+h2{margin:0;font-size:20px;letter-spacing:-.6px}
+#report{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th{font-size:12px;color:#52665d;background:#edf1eb}
+th,td{padding:11px 16px;border-bottom:1px solid #ebefea}
+td{overflow-wrap:anywhere}
+b{display:inline-block;font-size:12px;padding:2px 9px;border-radius:5px;text-transform:capitalize}
+.added{color:#056141;background:#d5f5de}.removed{color:#962939;background:#ffe4e3}.changed{color:#82500c;background:#fff0c7}
+footer{margin:18px 0}
+#message{padding:16px;display:block}
+[hidden]{display:none!important}
+@media(max-width:680px){.grid{grid-template-columns:1fr}textarea{height:166px;font-size:13px}th,td{padding:8px 5px;font-size:12px}code{font-size:12px}body{padding:0 3%}h1{margin-top:24px}}
+</style>
+<script defer src="drift.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">{↗}</span> Shape Drift</strong><a href="https://github.com/aldex886/shape-drift">View on GitHub ↗</a></header>
+<main>
+<h1>What changed in your JSON?</h1>
+<p>Compare fields and types across two samples. Ignore new IDs, timestamps and array order.</p>
+<div class="tools"><small>● &nbsp; Runs locally · No uploads</small>
+<div><button id="example">Load example</button> <button id="swap">Swap</button> <button id="clear">Clear</button></div></div>
+<div class="grid">
+<article><label for="before">Before <small id="leftStatus"></small></label><textarea spellcheck="false" autocomplete="off" id="before" placeholder="Paste the original JSON"></textarea></article>
+<article><label for="after">After <small id="rightStatus"></small></label><textarea spellcheck="false" autocomplete="off" id="after" placeholder="Paste the updated JSON"></textarea></article>
+</div>
+<section><h2 aria-live="polite" id="summary">Observed changes</h2><button id="copy">Copy report</button></section>
+<article id="report">
+<table hidden><thead><tr><th>Change</th><th>Field</th><th>Before</th><th>After</th></tr></thead><tbody></tbody></table>
+<span id="message">Enter both samples to compare.</span>
+</article>
+</main>
+<footer>Optional means present on only some objects in a sample. Empty arrays give no evidence about item types.
+<a href="https://github.com/aldex886/shape-drift#cli">Use the CLI ↗</a></footer>
+</body></html>

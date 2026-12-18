@@ -1,0 +1,7 @@
+{
+  "orders": [
+    { "id": 711, "total": "42.00", "currency": "USD" },
+    { "id": 712, "total": "16.00" }
+  ],
+  "page": 2
+}
